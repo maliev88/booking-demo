@@ -1,0 +1,19 @@
+# Правки в коде видны без пересборки:
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+x-mounts: &mounts
+  volumes:
+    - ./app:/app/app
+    - ./config:/app/config
+    - ./database:/app/database
+    - ./lang:/app/lang
+    - ./public:/app/public
+    - ./resources:/app/resources
+    - ./routes:/app/routes
+    - ./tests:/app/tests
+    - ./phpunit.xml:/app/phpunit.xml
+
+services:
+  app:
+    <<: *mounts
+  queue:
+    <<: *mounts
