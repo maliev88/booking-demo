@@ -45,19 +45,19 @@
 
         <p class="muted">Одна запись длится 60 минут, время московское.</p>
         <button wire:loading.attr="disabled">{{ $schedule ? 'Сохранить' : 'Получить ссылку' }}</button>
-        @if ($saved) <p class="success" role="status">Расписание сохранено.</p> @endif
+        @if ($saved) <p class="success" role="status">Расписание сохранено. Отправьте клиентам ссылку вверху страницы.</p> @endif
     </form>
 
     @if ($schedule)
-        <section>
-            <h2>Предстоящие записи</h2>
+        <section wire:poll.10s>
+            <h2>Предстоящие записи клиентов</h2>
             @forelse ($bookings as $booking)
                 <div class="item" wire:key="booking-{{ $booking->id }}">
                     <strong>{{ $booking->starts_at->translatedFormat('j F, D, H:i') }}</strong>
                     <span>{{ $booking->first_name }} {{ $booking->last_name }}, <a href="tel:{{ $booking->phone }}">{{ $booking->phone }}</a></span>
                 </div>
             @empty
-                <p class="muted">Записей пока нет.</p>
+                <p class="muted">Записей пока нет. Они появятся здесь, когда клиент запишется по вашей ссылке.</p>
             @endforelse
             <p><a href="{{ route('webhooks') }}">Что получила внешняя система</a></p>
         </section>

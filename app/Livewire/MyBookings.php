@@ -23,6 +23,10 @@ class MyBookings extends Component
             ->get()
             ->partition(fn ($booking) => $booking->canBeCancelled());
 
-        return view('livewire.my-bookings', ['upcoming' => $upcoming, 'past' => $past->reverse()]);
+        return view('livewire.my-bookings', [
+            'upcoming' => $upcoming,
+            'past' => $past->reverse(),
+            'hasSchedule' => Auth::user()->schedule()->exists(),
+        ]);
     }
 }

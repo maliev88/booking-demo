@@ -33,6 +33,16 @@ class ScheduleTest extends TestCase
         $this->assertSame([$schedule->slug, 1], [$user->schedule()->sole()->slug, $user->schedule()->sole()->capacity]);
     }
 
+    public function test_empty_lists_explain_what_to_do(): void
+    {
+        $owner = $this->schedule()->owner;
+
+        Livewire::actingAs($owner)->test(ScheduleSettings::class)->assertSee('когда клиент запишется по вашей ссылке')->assertSeeHtml('wire:poll');
+        $this->get('/my')->assertSee('записи, которые вы сделали как клиент')->assertSee('Записи ваших клиентов');
+
+        $this->actingAs($this->user())->get('/my')->assertDontSee('Записи ваших клиентов');
+    }
+
     public function test_rejects_bad_settings(): void
     {
         $test = Livewire::actingAs($this->user())->test(ScheduleSettings::class);

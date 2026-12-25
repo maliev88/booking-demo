@@ -1,5 +1,10 @@
 <div>
     <h1>Мои записи</h1>
+    <p>Здесь записи, которые вы сделали как клиент.
+        @if ($hasSchedule)
+            Записи ваших клиентов находятся в разделе <a href="{{ route('schedule') }}">Расписание</a>.
+        @endif
+    </p>
     @error('booking') <p class="error" role="alert">{{ $message }}</p> @enderror
 
     @forelse ($upcoming as $booking)
